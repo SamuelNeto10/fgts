@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Multa Rescisória</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md mx-4">
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Cálculo de Multa Rescisória</h1>
+
+        <div class="space-y-4">
+            <div>
+                <label for="tempoServico" class="block text-sm font-medium text-gray-700">Tempo de Serviço (em anos)</label>
+                <input type="number" id="tempoServico" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="Ex: 2">
+            </div>
+
+            <div>
+                <label for="valorFGTS" class="block text-sm font-medium text-gray-700">Valor do FGTS (R$)</label>
+                <input type="number" id="valorFGTS" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" placeholder="Ex: 10000.00">
+            </div>
+            
+            <button id="calcularBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:scale-105">
+                Calcular Multa
+            </button>
+        </div>
+
+        <div id="resultado" class="mt-6 p-4 rounded-md text-center bg-gray-50 text-gray-800 font-semibold hidden">
+            <!-- O resultado será exibido aqui -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calcularBtn = document.getElementById('calcularBtn');
+            const tempoServicoInput = document.getElementById('tempoServico');
+            const valorFGTSInput = document.getElementById('valorFGTS');
+            const resultadoDiv = document.getElementById('resultado');
+
+            // Adiciona o listener de evento para o clique no botão
+            calcularBtn.addEventListener('click', () => {
+                // Limpa o resultado anterior e esconde a div
+                resultadoDiv.textContent = '';
+                resultadoDiv.classList.add('hidden');
+
+                // Obtém os valores dos campos de input
+                const tempoServico = parseFloat(tempoServicoInput.value);
+                const valorFGTS = parseFloat(valorFGTSInput.value);
+
+                // Verifica se os valores são números válidos
+                if (isNaN(tempoServico) || isNaN(valorFGTS) || tempoServico < 0 || valorFGTS < 0) {
+                    resultadoDiv.textContent = 'Por favor, insira valores válidos.';
+                    resultadoDiv.classList.remove('hidden');
+                    resultadoDiv.classList.add('bg-red-100', 'text-red-800');
+                    resultadoDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800');
+                    return;
+                }
+
+                let mensagem = '';
+                let corFundo = '';
+                let corTexto = '';
+
+                // Lógica de condicional para calcular a multa
+                if (tempoServico > 1) {
+                    const multa = valorFGTS * 0.40;
+                    mensagem = `A multa será de R$ ${multa.toFixed(2).replace('.', ',')} (40% do FGTS).`;
+                    corFundo = 'bg-green-100';
+                    corTexto = 'text-green-800';
+                } else {
+                    mensagem = 'Não há multa rescisória a ser paga.';
+                    corFundo = 'bg-yellow-100';
+                    corTexto = 'text-yellow-800';
+                }
+
+                // Exibe o resultado e aplica o estilo correspondente
+                resultadoDiv.textContent = mensagem;
+                resultadoDiv.classList.remove('hidden');
+                resultadoDiv.classList.add(corFundo, corTexto);
+                resultadoDiv.classList.remove('bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800');
+                if (corFundo === 'bg-green-100') {
+                    resultadoDiv.classList.add('bg-green-100', 'text-green-800');
+                } else {
+                    resultadoDiv.classList.add('bg-yellow-100', 'text-yellow-800');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
